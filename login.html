@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iniciar Sesion — ClientesFieles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: 'Sora', sans-serif; overflow: hidden; }
+
+    .wrap { display: flex; height: 100vh; width: 100vw; }
+
+    /* ── LEFT BRAND ── */
+    .brand {
+      width: 50%;
+      flex-shrink: 0;
+      background: linear-gradient(160deg, #4A0E9E 0%, #6B21C8 50%, #7C3AED 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 40px 52px;
+      position: relative;
+      overflow: hidden;
+    }
+    .brand::before {
+      content: '';
+      position: absolute;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.055);
+      top: -140px; right: -140px;
+    }
+    .brand::after {
+      content: '';
+      position: absolute;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      bottom: -70px; left: -70px;
+    }
+
+    .brand-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 22px;
+      color: white; text-decoration: none; position: relative; z-index: 1;
+    }
+    .brand-logo span { font-weight: 500; opacity: 0.70; }
+
+    .brand-body { position: relative; z-index: 1; }
+    .brand-title {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900; font-size: 38px; color: white;
+      line-height: 1.12; margin-bottom: 16px; letter-spacing: -0.5px;
+    }
+    .brand-title em { color: #C4A8FF; font-style: normal; }
+    .brand-desc {
+      font-size: 15px; color: rgba(255,255,255,0.70);
+      line-height: 1.65; margin-bottom: 34px;
+    }
+
+    .feat-list { display: flex; flex-direction: column; gap: 12px; }
+    .feat {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 13px; padding: 13px 18px;
+    }
+    .feat-icon {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.16);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .feat-text strong { display: block; font-family: 'Nunito',sans-serif; font-weight: 800; font-size: 14px; color: white; }
+    .feat-text span { font-size: 12.5px; color: rgba(255,255,255,0.62); }
+
+    .brand-foot { position: relative; z-index: 1; font-size: 12px; color: rgba(255,255,255,0.38); }
+
+    /* ── RIGHT FORM ── */
+    .form-side {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f7f5fe;
+      overflow-y: auto;
+      padding: 48px 40px;
+    }
+
+    .form-box { width: 100%; max-width: 420px; }
+
+    /* greeting */
+    .greeting { text-align: center; margin-bottom: 32px; }
+    .greeting h1 {
+      font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 28px;
+      color: #1a1a2e; letter-spacing: -0.4px; margin-bottom: 6px;
+    }
+    .greeting p { font-size: 13.5px; color: #8b8fa8; }
+    .greeting p a { color: #6B21C8; font-weight: 700; text-decoration: none; }
+    .greeting p a:hover { text-decoration: underline; }
+
+    /* tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid #ede9fe;
+      margin-bottom: 28px;
+    }
+    .tab {
+      padding: 11px 20px 13px;
+      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px;
+      color: #b5a8d8; background: none; border: none; cursor: pointer;
+      border-bottom: 2.5px solid transparent; margin-bottom: -2px;
+      display: flex; align-items: center; gap: 8px; transition: all 0.15s;
+    }
+    .tab.active { color: #6B21C8; border-bottom-color: #6B21C8; }
+    .tab:hover:not(.active) { color: #7C3AED; }
+
+    /* alert */
+    .alert { display:none; align-items:center; gap:8px; padding:11px 14px; border-radius:11px; font-size:13px; font-family:'Nunito',sans-serif; font-weight:700; margin-bottom:18px; }
+    .alert-error { background:#FEE2E2; color:#DC2626; }
+    .alert-success { background:#D1FAE5; color:#059669; }
+
+    /* fields */
+    .fields { display: flex; flex-direction: column; gap: 18px; }
+    .field-lbl {
+      display: block; font-family: 'Nunito',sans-serif; font-weight: 700;
+      font-size: 11px; color: #9b8fc0; letter-spacing: 0.5px;
+      text-transform: uppercase; margin-bottom: 7px;
+    }
+    .field-wrap { position: relative; }
+    .field-wrap svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:#c4bce0; pointer-events:none; }
+    .field-input {
+      width: 100%; padding: 13px 14px 13px 42px;
+      border: 1.5px solid #e8e2f8; border-radius: 12px;
+      font-family: 'Sora',sans-serif; font-size: 13.5px; color: #1a1a2e;
+      background: white; outline: none; transition: all 0.18s;
+    }
+    .field-input::placeholder { color: #c4bce0; }
+    .field-input:focus { border-color: #7C3AED; box-shadow: 0 0 0 4px rgba(124,58,237,0.09); }
+    .eye-btn { position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:#c4bce0; padding:4px; display:flex; align-items:center; }
+    .eye-btn:hover { color:#6B21C8; }
+
+    .forgot { text-align:right; margin-top:6px; }
+    .forgot a { font-family:'Nunito',sans-serif; font-weight:700; font-size:12.5px; color:#7C3AED; text-decoration:none; }
+    .forgot a:hover { text-decoration:underline; }
+
+    .btn-main {
+      width:100%; padding:15px; border:none; border-radius:12px;
+      background: linear-gradient(135deg,#6B21C8,#7C3AED);
+      color:white; font-family:'Nunito',sans-serif; font-weight:900;
+      font-size:14px; letter-spacing:1.5px; text-transform:uppercase;
+      cursor:pointer; box-shadow:0 6px 22px rgba(107,33,200,0.30);
+      transition:all 0.18s; display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .btn-main:hover { transform:translateY(-1px); box-shadow:0 10px 28px rgba(107,33,200,0.38); }
+    .btn-main:disabled { opacity:0.7; cursor:not-allowed; transform:none; }
+
+    .form-links { text-align:center; margin-top:20px; display:flex; flex-direction:column; gap:6px; }
+    .form-links p { font-size:13.5px; color:#8b8fa8; }
+    .form-links a { color:#7C3AED; font-weight:700; text-decoration:none; }
+    .form-links a:hover { text-decoration:underline; }
+
+    .spinner { width:14px; height:14px; border:2px solid rgba(255,255,255,0.4); border-top-color:white; border-radius:50%; animation:spin 0.7s linear infinite; display:inline-block; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    @media (max-width:820px) { .brand { display:none; } .form-side { padding:32px 24px; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- BRAND LEFT -->
+  <div class="brand">
+    <a href="index.html" class="brand-logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Clientes<span>Fieles</span>
+    </a>
+
+    <div class="brand-body">
+      <h2 class="brand-title">Tu programa de<br>lealtad <em>digital</em><br>en Sucre</h2>
+      <p class="brand-desc">Conecta con los mejores negocios de la ciudad y convierte cada compra en una recompensa real.</p>
+      <div class="feat-list">
+        <div class="feat">
+          <div class="feat-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="feat-text"><strong>Acumula puntos al instante</strong><span>Cada compra cuenta desde el primer dia</span></div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+          <div class="feat-text"><strong>Canjea recompensas reales</strong><span>Descuentos, productos gratis y mas</span></div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="feat-text"><strong>100% seguro y gratuito</strong><span>Sin tarjetas de credito, sin costos ocultos</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-foot">&copy; 2026 ClientesFieles · Sucre, Bolivia</div>
+  </div>
+
+  <!-- FORM RIGHT -->
+  <div class="form-side">
+    <div class="form-box">
+
+      <div class="greeting">
+        <h1>¡Bienvenido!</h1>
+        <p>Sin cuenta aun? <a href="registro.html">Registrate gratis</a></p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tabCliente" onclick="setTipo('cliente')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Soy cliente
+        </button>
+        <button class="tab" id="tabNegocio" onclick="setTipo('negocio')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          Soy negocio
+        </button>
+      </div>
+
+      <div class="alert" id="alertBox"></div>
+
+      <div class="fields">
+        <div>
+          <label class="field-lbl">Correo electronico</label>
+          <div class="field-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input class="field-input" type="email" id="email" placeholder="tu@email.com" autocomplete="email"/>
+          </div>
+        </div>
+        <div>
+          <label class="field-lbl">Contrasena</label>
+          <div class="field-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input class="field-input" type="password" id="password" placeholder="Tu contrasena" autocomplete="current-password"/>
+            <button class="eye-btn" type="button" onclick="togglePwd()">
+              <svg id="eyeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="forgot"><a href="#" onclick="return false">Olvide mi contrasena</a></div>
+        </div>
+
+        <button class="btn-main" id="loginBtn" onclick="handleLogin()">Iniciar sesion</button>
+      </div>
+
+      <div class="form-links">
+        <p>¿Nuevo en ClientesFieles? <a href="registro.html">Crear cuenta gratis</a></p>
+        <p>¿Registrar un negocio? <a href="registro.html#negocio">Registrar negocio</a></p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<script>
+let tipo = 'cliente';
+function setTipo(t) {
+  tipo = t;
+  document.getElementById('tabCliente').classList.toggle('active', t==='cliente');
+  document.getElementById('tabNegocio').classList.toggle('active', t==='negocio');
+  hideAlert();
+}
+function togglePwd() {
+  const i = document.getElementById('password');
+  const ic = document.getElementById('eyeIcon');
+  if(i.type==='password'){ i.type='text'; ic.innerHTML='<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'; }
+  else { i.type='password'; ic.innerHTML='<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'; }
+}
+function showAlert(msg,t) {
+  const b=document.getElementById('alertBox');
+  b.className='alert alert-'+t;
+  b.innerHTML=(t==='error'?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>')+msg;
+  b.style.display='flex';
+}
+function hideAlert() { document.getElementById('alertBox').style.display='none'; }
+async function handleLogin() {
+  const email=document.getElementById('email').value.trim();
+  const password=document.getElementById('password').value;
+  const btn=document.getElementById('loginBtn');
+  hideAlert();
+  if(!email||!password){showAlert('Completa todos los campos.','error');return;}
+  btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Verificando...';
+  try {
+    const res=await fetch('/public_html/api/auth/login.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password,tipo})});
+    const data=await res.json();
+    if(data.success){
+      localStorage.setItem('cf_token',data.token);localStorage.setItem('cf_tipo',data.tipo);localStorage.setItem('cf_user',JSON.stringify(data.usuario));
+      showAlert('Sesion iniciada. Redirigiendo...','success');
+      setTimeout(()=>{window.location.href=data.tipo==='cliente'?'panel-cliente.html':'panel-negocio.html';},800);
+    } else showAlert(data.message||'Error al iniciar sesion.','error');
+  } catch(e){showAlert('Error de conexion.','error');}
+  finally{btn.disabled=false;btn.innerHTML='Iniciar sesion';}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter')handleLogin();});
+const tk=localStorage.getItem('cf_token'),tp=localStorage.getItem('cf_tipo');
+if(tk&&tp) window.location.href=tp==='cliente'?'panel-cliente.html':'panel-negocio.html';
+</script>
+</body>
+</html>
